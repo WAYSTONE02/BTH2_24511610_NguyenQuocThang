@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+
 namespace BTH2
 {
     class PhanSo
@@ -12,16 +13,8 @@ namespace BTH2
         public PhanSo(int tu, int mau)
         {
             Tu = tu;
-            Mau = mau == 0 ? 1 : mau; 
-        }
-
-        public void Nhap()
-        {
-            Console.Write("Nhap tu so: ");
-            Tu = int.Parse(Console.ReadLine());
-            Console.Write("Nhap mau so: ");
-            Mau = int.Parse(Console.ReadLine());
-            if (Mau == 0) Mau = 1;
+            Mau = mau == 0 ? 1 : mau;
+            RutGon();
         }
 
         public void Xuat()
@@ -56,38 +49,22 @@ namespace BTH2
 
         public static PhanSo operator +(PhanSo a, PhanSo b)
         {
-            PhanSo kq = new PhanSo
-            {
-                Tu = a.Tu * b.Mau + b.Tu * a.Mau,
-                Mau = a.Mau * b.Mau
-            };
-            kq.RutGon();
-            return kq;
+            return new PhanSo(a.Tu * b.Mau + b.Tu * a.Mau, a.Mau * b.Mau);
         }
 
         public static PhanSo operator -(PhanSo a, PhanSo b)
         {
-            PhanSo kq = new PhanSo
-            {
-                Tu = a.Tu * b.Mau - b.Tu * a.Mau,
-                Mau = a.Mau * b.Mau
-            };
-            kq.RutGon();
-            return kq;
+            return new PhanSo(a.Tu * b.Mau - b.Tu * a.Mau, a.Mau * b.Mau);
         }
 
         public static PhanSo operator *(PhanSo a, PhanSo b)
         {
-            PhanSo kq = new PhanSo(a.Tu * b.Tu, a.Mau * b.Mau);
-            kq.RutGon();
-            return kq;
+            return new PhanSo(a.Tu * b.Tu, a.Mau * b.Mau);
         }
 
         public static PhanSo operator /(PhanSo a, PhanSo b)
         {
-            PhanSo kq = new PhanSo(a.Tu * b.Mau, a.Mau * b.Tu);
-            kq.RutGon();
-            return kq;
+            return new PhanSo(a.Tu * b.Mau, a.Mau * b.Tu);
         }
 
         public double GiaTri()
@@ -100,37 +77,43 @@ namespace BTH2
     {
         static public void Run()
         {
-            Console.WriteLine("Nhap phan so thu nhat:");
-            PhanSo a = new PhanSo();
-            a.Nhap();
-            Console.WriteLine("Nhap phan so thu hai:");
-            PhanSo b = new PhanSo();
-            b.Nhap();
+            Random rd = new Random();
+
+            PhanSo a = new PhanSo(rd.Next(-110, 111), rd.Next(1, 111));
+            PhanSo b = new PhanSo(rd.Next(-110, 111), rd.Next(1, 111));
+
+            Console.Write("Phan so A: "); a.Xuat(); Console.WriteLine();
+            Console.Write("Phan so B: "); b.Xuat(); Console.WriteLine();
 
             Console.Write("Tong: "); (a + b).Xuat(); Console.WriteLine();
             Console.Write("Hieu: "); (a - b).Xuat(); Console.WriteLine();
             Console.Write("Tich: "); (a * b).Xuat(); Console.WriteLine();
             Console.Write("Thuong: "); (a / b).Xuat(); Console.WriteLine();
 
-            Console.Write("\nNhap so luong phan so: ");
+            Console.Write("\nNhap so luong phan so muon tao: ");
             int n = int.Parse(Console.ReadLine());
             List<PhanSo> ds = new List<PhanSo>();
+
             for (int i = 0; i < n; i++)
             {
-                Console.WriteLine("Phan so thu {0}:", i + 1);
-                PhanSo p = new PhanSo();
-                p.Nhap();
-                p.RutGon();
+                PhanSo p = new PhanSo(rd.Next(-210, 211), rd.Next(1, 211));
                 ds.Add(p);
             }
 
+            Console.WriteLine("\nDanh sach phan so:");
+            foreach (var p in ds)
+            {
+                p.Xuat();
+                Console.Write("  ");
+            }
+            Console.WriteLine();
 
             PhanSo max = ds[0];
             foreach (var p in ds)
                 if (p.GiaTri() > max.GiaTri()) max = p;
+
             Console.Write("\nPhan so lon nhat: ");
             max.Xuat(); Console.WriteLine();
-
 
             ds.Sort((x, y) => x.GiaTri().CompareTo(y.GiaTri()));
             Console.WriteLine("\nDanh sach phan so tang dan:");
